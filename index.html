@@ -27,22 +27,9 @@ header,nav,.marks a,summary,footer,.band,.colors b{justify-content:space-between
 :focus-visible{outline:3px solid #82c7ff;outline-offset:3px}
 section:focus,main:focus{outline:none}
 button:active,.btn:active,.get:active{transform:scale(.95);transition-duration:70ms}
-.glass{
-  --tint:rgba(24,23,25,.32);--edge:#ffffff80;--hot:18%;--light:.08;
-  position:relative;border-radius:100px;color:white;
-  background:radial-gradient(ellipse 45% 145% at var(--hot) 0%,rgba(255,255,255,var(--light)),transparent),
-    linear-gradient(145deg,#ffffff15,transparent 32% 70%,#ffffff0e),var(--tint);
-  -webkit-backdrop-filter:blur(6px) saturate(135%);
-  backdrop-filter:blur(6px) saturate(135%) var(--lens,brightness(1));
-  box-shadow:0 2px 3px #0002;
-}
-.glass:before{
-  content:'';pointer-events:none;position:absolute;inset:0;border-radius:inherit;
-  border:1px solid;border-color:var(--edge) #ffffff36 #ffffff4a #ffffff5c;
-}
-/* These controls sit over solid colors and need no live backdrop. */
-.btn.glass,.formats.glass{-webkit-backdrop-filter:none;backdrop-filter:none}
-header.glass{position:fixed;top:var(--top);left:5%;width:90%;height:var(--bar);padding:0 .65em 0 1.9em;z-index:10;font-size:clamp(.875rem,1.06vw,1.2rem);--tint:rgba(15,14,17,.44)}
+.glass{--tint:rgba(25,24,26,.49);--edge:rgba(255,255,255,.46);--hot:18%;--light:.1;isolation:isolate;position:relative;border-radius:100px;color:#fff;background:linear-gradient(158deg,#ffffff27,transparent 29% 64%,#ffffff15),radial-gradient(ellipse 50% 135% at var(--hot) 0%,rgba(255,255,255,var(--light)),transparent),var(--tint);-webkit-backdrop-filter:blur(19px) saturate(155%);backdrop-filter:blur(15px) saturate(158%) var(--lens,brightness(1));box-shadow:inset 0 1px 1px #ffffff25,inset 0 -1px 2px #ffffff29,inset 0 0 9px #ffffff12,0 6px 22px #0003,0 1px 3px #0002}
+.glass:before{content:'';pointer-events:none;position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(135deg,var(--edge),#ffffff19 25%,#ffffff12 53%,#ffffff5e 85%,#ffffff14),radial-gradient(ellipse 29% 120% at var(--hot) 0%,#ffffffe0,transparent);-webkit-mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+header.glass{position:fixed;top:var(--top);left:5%;width:90%;height:var(--bar);padding:0 .65em 0 1.9em;z-index:10;font-size:clamp(.875rem,1.06vw,1.2rem);--tint:rgba(20,19,22,.62)}
 .logo{display:block;width:clamp(94px,7.6vw,155px)}
 .get{order:2;gap:.64em;background:#faf9f6;color:#111;font-weight:600;border-radius:80px;padding:0 1.2em;height:max(44px,3.35vw)}
 nav{gap:clamp(14px,1.95vw,44px)}
@@ -54,14 +41,14 @@ nav a[aria-current]:after{transform:scale(1)}
 .copy{padding:12vw var(--pad) 6vw;pointer-events:none}
 .copy a{pointer-events:auto}
 .tag{gap:.9em;text-transform:uppercase;letter-spacing:.14em;font-weight:650;font-size:max(.72rem,.91vw)}
-.tag:before{content:'';height:.6em;width:.6em;border-radius:50%;background:var(--red)}
+.tag:before{content:'';height:.6em;width:.6em;border-radius:50%;box-shadow:0 0 14px #ff382780;background:var(--red)}
 h1,h2,h3,.font{margin:0;font-weight:720;letter-spacing:-.055em;line-height:1.05}
 h1{font-size:7.65vw;line-height:.92;letter-spacing:-.072em;margin:.32em 0;text-transform:uppercase}
 h1 img{width:.67em;margin-left:.2em}
 span{color:var(--red)}
 p{max-width:45em;margin:1em 0 0;color:#c1c0c2;line-height:1.55;text-wrap:pretty}
 .copy p{font-size:max(1rem,1.45vw);letter-spacing:-.022em;width:40vw;max-width:21em;margin:0 0 1.8em;color:#d2d0ce}
-.btn{width:fit-content;font-size:max(1rem,1.24vw);gap:1.7em;font-weight:630;padding:1.03em 1.55em;--tint:#fa2917eb;--edge:#ffccc2;box-shadow:0 2px 4px #ff38271a}
+.btn{width:fit-content;font-size:max(1rem,1.24vw);gap:1.7em;font-weight:630;padding:1.03em 1.55em;--tint:#fa2917eb;--edge:#ffccc2;box-shadow:inset 0 1px 2px #ffffff54,inset 0 -3px 7px #b30a093d,0 9px 34px #ff382724}
 
 /* Independent portrait frames keep the browser from decoding the entire design. */
 .shot{overflow:hidden;container-type:size;position:relative;--fx:50%;--fy:50%}
@@ -81,15 +68,14 @@ p{max-width:45em;margin:1em 0 0;color:#c1c0c2;line-height:1.55;text-wrap:pretty}
 .portraits .shot,.portraits:after{position:absolute;inset:0;opacity:0}
 .portraits .shown{opacity:1}
 .portraits:after{content:'';opacity:1;background:linear-gradient(#0b0b0c87,transparent 28%,transparent 71%,#0b0b0c80);pointer-events:none}
-.controls{position:absolute;bottom:3.4vw;right:5%;padding:3px;--tint:#14141644}
+.controls{position:absolute;bottom:3.4vw;right:5%;padding:3px;--tint:#14141650}
 .controls button{height:clamp(44px,3.6vw,66px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%}
 .controls svg{width:1.18em;stroke-width:2.25}
 .controls button:first-child svg{transform:rotate(180deg)}
 .dots{gap:8px;margin:0 5px}
 .dots i{width:6px;height:6px;border-radius:6px;background:#ffffff80;transition:transform .32s var(--ease),background-color .25s}
 .dots .active{transform:scale(1.28);background:white}
-/* Keep heading transitions local to the destination chapter. */
-section{isolation:isolate;margin:0 var(--pad);padding-block:clamp(60px,6.25vw,150px);scroll-margin-top:calc(-1 * clamp(60px,6.25vw,150px) + 22px)}
+section{margin:0 var(--pad);padding-block:clamp(60px,6.25vw,150px);scroll-margin-top:calc(-1 * clamp(60px,6.25vw,150px) + 22px)}
 section+section{border-top:1px solid #ffffff1f}
 h2{font-size:clamp(2.5rem,5vw,7rem);display:flex;align-items:center;gap:.3em}
 h2 span{font-size:.34em;letter-spacing:-.04em;display:flex;align-items:center;gap:.55em}
@@ -97,8 +83,8 @@ h2 span:after{content:'';display:block;width:1px;height:1em;background:currentCo
 .intro{font-size:1.1em;max-width:42em;margin:1.1em 0 2em}
 .pair,.colors,.showcase,.rule{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2vw}
 .sample,.fonts article,.quotes article,article .shot,.stage{border-radius:var(--radius)}
-.sample{background:linear-gradient(#303032,#1d1d1e);display:grid;place-items:center;aspect-ratio:2;border:1px solid #ffffff12}
-.sample.light{background:var(--cream);color:var(--black)}
+.sample{background:radial-gradient(ellipse at 50% 0,#353537,#1b1b1c);display:grid;place-items:center;aspect-ratio:2;border:1px solid #ffffff12}
+.sample.light{background:linear-gradient(145deg,#fffdf8,var(--cream));color:var(--black)}
 .mark{position:relative;width:59%}
 .mark img{display:block;width:100%}
 .mark:before,.mark:after{content:'';position:absolute;opacity:0;transition:opacity .3s;inset:0;border:1px dashed currentColor}
@@ -138,16 +124,10 @@ dd{font-variant-numeric:tabular-nums}
 article .shot{aspect-ratio:1.12}
 h3{font-size:clamp(1.65rem,2.7vw,4rem);margin:.85em 0 0}
 .showcase{align-items:center;gap:6vw}
-.stage{position:relative;display:grid;place-items:center;aspect-ratio:1/1.07;padding-bottom:9%;background:linear-gradient(145deg,#351514,#811b15 38%,#321313 59%,#fa4938);container-type:inline-size;overflow:hidden}
-.poster{width:69%;position:relative;outline:1px solid #ffffff12;aspect-ratio:1;background:#101011;overflow:hidden}
+.stage{position:relative;display:grid;place-items:center;aspect-ratio:1/1.07;padding-bottom:9%;background:radial-gradient(at 91% 88%,#ff5948,transparent 50%),radial-gradient(at 20% 42%,#7a110b,transparent 65%),#251516;container-type:inline-size;overflow:hidden}
+.poster{width:69%;position:relative;box-shadow:0 7px 30px #0004;aspect-ratio:1;background:#101011;overflow:hidden}
 .poster .shot{position:absolute;inset:0;--x:815;--w:500;--h:794;--fy:38%;--fx:39%}
-/* The square cover can use the picture directly without a tall transformed layer. */
-.poster[data-mode=post] .shot i{
-  inset:0;width:100%;height:100%;translate:none;scale:none;
-  background-size:155.6% auto;background-position-y:38%;
-}
 .poster .shot i:after{background:linear-gradient(#0005,transparent 19% 48%,#080809e6 84%);mask-image:none}
-.poster[data-mode=post] .shot i:after{background:linear-gradient(transparent 54%,#080809ba)}
 .poster>img{width:23%;position:absolute;top:7%;left:7%}
 .poster strong{position:absolute;bottom:7%;left:7%;font-size:7.5cqw;font-weight:730;line-height:.95;text-transform:uppercase;letter-spacing:-.06em}
 .poster strong img{width:.8em}
@@ -159,7 +139,7 @@ h3{font-size:clamp(1.65rem,2.7vw,4rem);margin:.85em 0 0}
 .poster[data-mode=card]>img{width:58%;position:static}
 .poster[data-mode=card]:after{content:'';position:absolute;width:7%;height:14%;right:6%;top:9%;background:center / contain no-repeat url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSIjRkYzODI3IiBkPSJNNTAgMFE1NCA0NiAxMDAgNTBRNTQgNTQgNTAgMTAwUTQ2IDU0IDAgNTBRNDYgNDYgNTAgMCIvPjwvc3ZnPg0K)}
 .formats{position:absolute;bottom:4%;left:50%;translate:-50% 0;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;width:min(92%,24em);font-size:clamp(.85rem,1.05vw,1.2rem)}
-.formats i{position:absolute;left:4px;width:calc((100% - 8px)/3);height:calc(100% - 8px);background:#ffffff38;border:1px solid #ffffff38;border-top-color:#ffffff95;border-radius:50px;transition:transform .36s var(--ease)}
+.formats i{position:absolute;left:4px;width:calc((100% - 8px)/3);height:calc(100% - 8px);background:#ffffff38;box-shadow:inset 0 1px 1px #ffffff5e,0 1px 4px #0002;border-radius:50px;transition:transform .36s var(--ease)}
 .formats button{min-height:44px;font-weight:600;position:relative;border-radius:44px}
 blockquote{margin:1.3em 0;font-size:1.35em;line-height:1.3;letter-spacing:-.03em;font-weight:540}
 label{display:flex;gap:.9em;padding:.7em 0;max-width:42em}
@@ -192,7 +172,7 @@ nav{gap:1.4vw}
 #menu[aria-expanded=true] i:first-of-type{transform:translateY(4px) rotate(45deg)}
 #menu[aria-expanded=true] i:last-child{transform:translateY(-4px) rotate(-45deg)}
 nav{display:none}
-header:has(nav.open){--tint:#141417a6;-webkit-backdrop-filter:none;backdrop-filter:none}
+header:has(nav.open){backdrop-filter:none;-webkit-backdrop-filter:none;--tint:#161619f5}
 nav.open{position:absolute;display:block;top:calc(100% + 9px);right:0;width:min(100%,380px);max-height:calc(100dvh - var(--top) - var(--bar) - 32px);overflow:auto;overscroll-behavior:contain;--tint:#161618f5;border-radius:28px;padding:.5em 1.4em;font-size:1.05rem;transform-origin:95% 0;counter-reset:chapter}
 nav a{gap:1em;padding:.78em 0}
 nav a+a{border-top:1px solid #ffffff20}
@@ -207,7 +187,7 @@ nav a:after{left:auto;right:0;bottom:50%}
 html{--bar:58px;--pad:5.4vw;--image:clamp(335px,min(114vw,100svh - 270px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),655px)}
 header.glass{padding:0 7px 0 18px;left:3.6%;width:92.8%;font-size:.84rem}
 header .logo{width:clamp(75px,22vw,110px)}
-.get{background:#ffffff1e;color:white;border:1px solid #ffffff22;padding:0 1em;gap:.55em;height:44px;margin-right:2px}
+.get{background:#ffffff28;color:white;box-shadow:inset 0 1px 1px #ffffff2e;padding:0 1em;gap:.55em;height:44px;margin-right:2px}
 .get svg{width:17px}
 .hero{display:block;min-height:0;padding-top:env(safe-area-inset-top)}
 .portraits{position:relative;inset:auto;width:100%;height:var(--image);mask-image:linear-gradient(black 64%,transparent)}
@@ -270,7 +250,7 @@ header.glass{font-size:.78rem;padding-left:15px}
 @media(prefers-reduced-motion:no-preference){
 @keyframes appear{from{opacity:0;transform:translateY(22px)}}
 @keyframes turn{from{transform:rotate(-90deg) scale(.45)}}
-@keyframes expand{from{opacity:0;transform:scale(.965)}}
+@keyframes expand{from{opacity:0;transform:scale(.9)}}
 .copy>*{animation:appear .62s var(--ease) backwards}
 h1{animation-delay:.08s!important}
 h1 img{animation:turn 1.2s .16s var(--ease) backwards}
@@ -279,9 +259,9 @@ h1 img{animation:turn 1.2s .16s var(--ease) backwards}
 .portraits .shot{transition:opacity .36s ease,scale .55s var(--ease);scale:1.04}
 .portraits .shown{scale:1}
 .portraits.tracking .shot{transition:none}
-nav.open,output{animation:expand .24s var(--ease)}
+nav.open,output{animation:expand .32s var(--ease)}
 details[open]>:not(summary),.descriptions article{animation:appear .38s var(--ease)}
-.reveal{transition:opacity .36s var(--ease),transform .4s var(--ease)}
+.reveal{transition:opacity .48s var(--ease),transform .52s var(--ease)}
 .waiting{opacity:0;transform:translateY(15px)}
 .waiting:focus-within{opacity:1;transform:none}
 }
@@ -315,16 +295,17 @@ details[open]>:not(summary),.descriptions article{animation:appear .38s var(--ea
 /* Light catches along the rim while the control contents stay sharp. */
 .get b{font-weight:inherit}
 #menu b{display:none}
-.btn svg{height:2.15em;width:2.15em;padding:.38em;background:#ffffff22;border:1px solid #ffffff38;border-radius:50%}
+.btn svg{height:2.15em;width:2.15em;padding:.38em;background:#ffffff22;box-shadow:inset 0 1px 1px #ffffff61,inset 0 -1px 2px #ffffff26;border-radius:50%}
 .btn{padding:.65em .75em .65em 1.4em}
 .btn.glass{--tint:#f72a1af5;--hot:28%;--light:.14}
+.formats i{box-shadow:inset 0 1px 1px #ffffff94,inset 1px -1px 2px #ffffff38,0 2px 6px #0003}
 .formats button{font-size:1.04em}
 .formats{--tint:#1b121464}
-.quotes article{background:linear-gradient(145deg,#3b2221,#202021 57%)}
-.quotes article+article{background:linear-gradient(325deg,#3b2221,#202021 57%)}
+.quotes article{background:radial-gradient(ellipse at 0 0,#4a2421,transparent 65%),#202021}
+.quotes article+article{background:radial-gradient(ellipse at 100% 100%,#46201f,transparent 60%),#202021}
 .quotes .tag:before{background:center / contain no-repeat url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSIjRkYzODI3IiBkPSJNNTAgMFE1NCA0NiAxMDAgNTBRNTQgNTQgNTAgMTAwUTQ2IDU0IDAgNTBRNDYgNDYgNTAgMCIvPjwvc3ZnPg0K);box-shadow:none;border-radius:0;width:1.5em;height:1.5em}
 @media(max-width:980px){
-  nav.open{border-radius:26px;--edge:#ffffff9c;background:linear-gradient(145deg,#2e2625ef,#141416f5);box-shadow:0 2px 4px #0003}
+  nav.open{border-radius:26px;--edge:#ffffff9c;background:radial-gradient(ellipse at 8% -6%,#ff91812b,transparent 55%),linear-gradient(130deg,#262629fc,#151517ed);box-shadow:inset 0 0 0 1px #ffffff10,0 18px 48px #0007}
   nav a{font-weight:580}
   nav a:after{content:'';transform:rotate(-45deg);width:8px;height:8px;margin-left:auto;position:static;background:transparent;border:solid #ffffff73;border-width:0 1.6px 1.6px 0;border-radius:0}
   nav a[aria-current]:before{color:#ff7366}
@@ -339,7 +320,7 @@ details[open]>:not(summary),.descriptions article{animation:appear .38s var(--ea
   .hero{background:radial-gradient(ellipse 84% 31% at 103% 75%,#481b18a6,transparent),#0b0b0c}
   .portraits .one{--fy:19%;top:clamp(8px,98px - 19vw,45px)}
   .portraits .one i:after{background:linear-gradient(90deg,#0b0b0c 15.4%,transparent 29%);mask-image:linear-gradient(black 36%,transparent 61%)}
-  .hero .controls{--tint:#150e103d}
+  .hero .controls{--tint:#1a101061}
   #media .intro{margin-bottom:1.1em}
   .formats{bottom:2.8%}
   .stage{aspect-ratio:1/1.16}
@@ -360,11 +341,12 @@ details[open]>:not(summary),.descriptions article{animation:appear .38s var(--ea
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   .glass:not(.btn){background:#1a1a1bf7}
 }
-
+@supports (-webkit-touch-callout:none){
+  .glass{backdrop-filter:blur(19px) saturate(160%);-webkit-backdrop-filter:blur(19px) saturate(160%)}
+  .glass:before{-webkit-mask-composite:xor}
+}
 @media(pointer:coarse){
-  .glass{-webkit-tap-highlight-color:transparent;box-shadow:none}
-  .glass:before{border-color:var(--edge) #ffffff26 #ffffff45 #ffffff4a}
-  .glass:not(nav){background:linear-gradient(152deg,#ffffff1d,transparent 32% 75%,#ffffff0c),var(--tint)}
+  .glass{-webkit-tap-highlight-color:transparent}
   .controls button:active,.get:active,#menu:active{background:#ffffff38}
   .portraits{touch-action:pan-y pinch-zoom}
 }
@@ -530,7 +512,6 @@ const all = selector => [...document.querySelectorAll(selector)]
 const menu = $('#menu'), nav = $('nav')
 const compact = matchMedia('(max-width:980px)')
 function toggle(open){
-  if(open===nav.classList.contains("open"))return
   menu.setAttribute('aria-expanded',open)
   nav.classList.toggle('open',open)
   nav.classList.toggle('glass',open)
@@ -594,15 +575,14 @@ function setupMotion(){
   star.style.rotate=''
   if(reduced.matches)return
   // Touch scrolling, momentum and anchor navigation stay with WebKit.
-  if(coarse.matches)return
-  if(window.Lenis)smooth=new Lenis({autoRaf:true,lerp:.115,smoothWheel:true})
+  if(!coarse.matches&&window.Lenis)smooth=new Lenis({autoRaf:true,lerp:.115,smoothWheel:true})
   observer=new IntersectionObserver(entries=>{
     for(const entry of entries)if(entry.isIntersecting){
       entry.target.classList.remove('waiting')
       observer.unobserve(entry.target)
     }
-  },{rootMargin:'120px 0px'})
-  const targets='section .pair, .showcase, .colors, .band'
+  },{rootMargin:coarse.matches?'60px 0px':'0px 0px -4% 0px'})
+  const targets=coarse.matches?'section .pair, .colors, .showcase, .band':'section h2, section .pair, .showcase, .colors, section > p, .band'
   for(const el of all(targets)){
     if(el.getBoundingClientRect().top<innerHeight)continue
     el.classList.add('reveal','waiting')
@@ -616,33 +596,24 @@ all('a[href^="#"]').forEach(link=>{
     if(event.metaKey||event.ctrlKey||event.shiftKey)return
     const target=$(link.hash)
     target.tabIndex=-1
+    if(!smooth&&!coarse.matches&&!reduced.matches)return
     const destination=scrollY+target.getBoundingClientRect().top-header.getBoundingClientRect().bottom-12+parseFloat(getComputedStyle(target).paddingTop)
-    const distance=Math.abs(scrollY-destination)
-    const jump=reduced.matches||distance>innerHeight*1.65||(link.closest('nav')&&distance>innerHeight)
-    if(!smooth&&!jump)return
-    event.preventDefault()
-    function arrived(){
+    if(!smooth){
+      // For a far chapter use a short transition, avoiding several screens of scrolling.
+      if(!reduced.matches&&Math.abs(scrollY-destination)<innerHeight*2)return
+      event.preventDefault()
       if(location.hash!==link.hash)history.pushState(null,'',link.hash)
+      window.scrollTo({top:destination,behavior:'instant'})
       target.focus({preventScroll:true})
-    }
-    if(!jump){
-      smooth.scrollTo(destination,{duration:.58,onComplete:arrived})
+      target.querySelectorAll('.waiting').forEach(el=>el.classList.remove('waiting'))
+      if(!reduced.matches)target.animate([{opacity:.54,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:310,easing:'cubic-bezier(.2,.78,.22,1)'})
       return
     }
-    // On long jumps keep the destination static. Animate just the chapter title.
-    for(const el of target.querySelectorAll('.waiting')) {
-      observer?.unobserve(el)
-      el.classList.remove('waiting','reveal')
-    }
-    if(smooth)smooth.scrollTo(destination,{immediate:true,force:true})
-    else window.scrollTo({top:destination,behavior:'instant'})
-    updateView()
-    arrived()
-    const title=target.querySelector('h2,h1')
-    if(title&&!reduced.matches){
-      title.animate([{opacity:.65,transform:'translate3d(0,7px,0)'},{opacity:1,transform:'none'}],
-        {duration:260,easing:'cubic-bezier(.2,.78,.22,1)'})
-    }
+    event.preventDefault()
+    smooth.scrollTo(destination,{duration:.85,onComplete:()=>{
+      if(location.hash!==link.hash)history.pushState(null,'',link.hash)
+      target.focus({preventScroll:true})
+    }})
   })
 })
 
@@ -744,30 +715,21 @@ function setupLens(el,index){
     }
     ctx.putImageData(pixels,0,0)
     map.setAttribute('href',canvas.toDataURL())
-    bend.setAttribute('scale',edge*1.35)
+    bend.setAttribute('scale',edge*2.45)
     el.style.setProperty('--lens','url(#'+id+')')
   }).observe(el)
 }
-all('header.glass,.controls.glass').forEach((el,i)=>{
+all('.glass').forEach((el,i)=>{
   // Engines without SVG backdrop support keep the frosted CSS material.
-  if(!coarse.matches && !lowGlass.matches && window.chrome && CSS.supports('backdrop-filter','url(#lens)') && el.tagName!=='OUTPUT')setupLens(el,i)
-  let pending=0
+  if(!coarse.matches && window.chrome && CSS.supports('backdrop-filter','url(#lens)') && el.tagName!=='OUTPUT')setupLens(el,i)
   function shine(e){
-    if(reduced.matches||coarse.matches||lowGlass.matches)return
+    if(reduced.matches||lowGlass.matches)return
     const rect=el.getBoundingClientRect()
     el.style.setProperty('--hot',((e.clientX-rect.left)/rect.width*100)+'%')
     el.style.setProperty('--light',e.buttons?'.32':'.19')
   }
-  function reset(){
-    cancelAnimationFrame(pending)
-    pending=0
-    el.style.removeProperty('--light')
-    el.style.removeProperty('--hot')
-  }
-  el.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'||pending||reduced.matches)return
-    pending=requestAnimationFrame(()=>{pending=0;shine(e)})
-  })
+  function reset(){el.style.removeProperty('--light')}
+  el.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')shine(e)})
   el.addEventListener('pointerdown',shine)
   for(const evt of ['pointerleave','pointerup','pointercancel'])el.addEventListener(evt,reset)
 })

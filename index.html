@@ -28,12 +28,12 @@ header,nav,.marks a,summary,footer,.band,.colors b{justify-content:space-between
 section:focus,main:focus{outline:none}
 button:active,.btn:active,.get:active{transform:scale(.95);transition-duration:70ms}
 .glass{
-  --tint:rgba(24,23,25,.32);--edge:#ffffff80;--hot:18%;--light:.08;
+  --tint:rgba(24,23,25,.32);--edge:#ffffff80;--hot:18%;--light:.045;
   position:relative;border-radius:100px;color:white;
   background:radial-gradient(ellipse 45% 145% at var(--hot) 0%,rgba(255,255,255,var(--light)),transparent),
-    linear-gradient(145deg,#ffffff15,transparent 32% 70%,#ffffff0e),var(--tint);
-  -webkit-backdrop-filter:blur(6px) saturate(135%);
-  backdrop-filter:blur(6px) saturate(135%) var(--lens,brightness(1));
+    linear-gradient(145deg,#ffffff0c,transparent 32% 70%,#ffffff06),var(--tint);
+  -webkit-backdrop-filter:blur(2px) saturate(120%);
+  backdrop-filter:blur(2px) saturate(120%) var(--lens,brightness(1));
   box-shadow:0 2px 3px #0002;
 }
 .glass:before{
@@ -42,7 +42,8 @@ button:active,.btn:active,.get:active{transform:scale(.95);transition-duration:7
 }
 /* These controls sit over solid colors and need no live backdrop. */
 .btn.glass,.formats.glass{-webkit-backdrop-filter:none;backdrop-filter:none}
-header.glass{position:fixed;top:var(--top);left:5%;width:90%;height:var(--bar);padding:0 .65em 0 1.9em;z-index:10;font-size:clamp(.875rem,1.06vw,1.2rem);--tint:rgba(15,14,17,.44)}
+header.glass{position:fixed;top:var(--top);left:5%;width:90%;height:var(--bar);padding:0 .65em 0 1.9em;z-index:10;font-size:clamp(.875rem,1.06vw,1.2rem);--tint:rgba(12,11,14,.29)}
+header.glass.reading{--tint:rgba(12,11,14,.59)}
 .logo{display:block;width:clamp(94px,7.6vw,155px)}
 .get{order:2;gap:.64em;background:#faf9f6;color:#111;font-weight:600;border-radius:80px;padding:0 1.2em;height:max(44px,3.35vw)}
 nav{gap:clamp(14px,1.95vw,44px)}
@@ -81,7 +82,7 @@ p{max-width:45em;margin:1em 0 0;color:#c1c0c2;line-height:1.55;text-wrap:pretty}
 .portraits .shot,.portraits:after{position:absolute;inset:0;opacity:0}
 .portraits .shown{opacity:1}
 .portraits:after{content:'';opacity:1;background:linear-gradient(#0b0b0c87,transparent 28%,transparent 71%,#0b0b0c80);pointer-events:none}
-.controls{position:absolute;bottom:3.4vw;right:5%;padding:3px;--tint:#14141644}
+.controls{position:absolute;bottom:3.4vw;right:5%;padding:3px;--tint:#14141632}
 .controls button{height:clamp(44px,3.6vw,66px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%}
 .controls svg{width:1.18em;stroke-width:2.25}
 .controls button:first-child svg{transform:rotate(180deg)}
@@ -207,7 +208,7 @@ nav a:after{left:auto;right:0;bottom:50%}
 html{--bar:58px;--pad:5.4vw;--image:clamp(335px,min(114vw,100svh - 270px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),655px)}
 header.glass{padding:0 7px 0 18px;left:3.6%;width:92.8%;font-size:.84rem}
 header .logo{width:clamp(75px,22vw,110px)}
-.get{background:#ffffff1e;color:white;border:1px solid #ffffff22;padding:0 1em;gap:.55em;height:44px;margin-right:2px}
+.get{background:#ffffff12;color:white;border:1px solid #ffffff22;padding:0 1em;gap:.55em;height:44px;margin-right:2px}
 .get svg{width:17px}
 .hero{display:block;min-height:0;padding-top:env(safe-area-inset-top)}
 .portraits{position:relative;inset:auto;width:100%;height:var(--image);mask-image:linear-gradient(black 64%,transparent)}
@@ -215,7 +216,7 @@ header .logo{width:clamp(75px,22vw,110px)}
 .portraits .one{--x:714;--w:661;--fx:49%;--fy:26%;top:clamp(0px,91px - 17vw,40px);mask-image:linear-gradient(transparent,black 12%)}
 .portraits .one i:after{background:linear-gradient(90deg,#0b0b0c 15.4%,transparent 27%);mask-image:linear-gradient(black 37%,transparent 66%)}
 .portraits :is(.two,.three){top:6%;mask-image:linear-gradient(transparent,black 13%)}
-.controls{top:calc(var(--image) + env(safe-area-inset-top) - 80px);bottom:auto;right:var(--pad);padding:1px;--tint:#26242659}
+.controls{top:calc(var(--image) + env(safe-area-inset-top) - 80px);bottom:auto;right:var(--pad);padding:1px;--tint:#1b191b39}
 .dots{gap:7px;margin:0}
 .dots i{height:5px;width:5px}
 
@@ -319,12 +320,12 @@ details[open]>:not(summary),.descriptions article{animation:appear .38s var(--ea
 .btn{padding:.65em .75em .65em 1.4em}
 .btn.glass{--tint:#f72a1af5;--hot:28%;--light:.14}
 .formats button{font-size:1.04em}
-.formats{--tint:#1b121464}
+.formats{--tint:#1b12144a}
 .quotes article{background:linear-gradient(145deg,#3b2221,#202021 57%)}
 .quotes article+article{background:linear-gradient(325deg,#3b2221,#202021 57%)}
 .quotes .tag:before{background:center / contain no-repeat url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48cGF0aCBmaWxsPSIjRkYzODI3IiBkPSJNNTAgMFE1NCA0NiAxMDAgNTBRNTQgNTQgNTAgMTAwUTQ2IDU0IDAgNTBRNDYgNDYgNTAgMCIvPjwvc3ZnPg0K);box-shadow:none;border-radius:0;width:1.5em;height:1.5em}
 @media(max-width:980px){
-  nav.open{border-radius:26px;--edge:#ffffff9c;background:linear-gradient(145deg,#2e2625ef,#141416f5);box-shadow:0 2px 4px #0003}
+  nav.open{border-radius:26px;--edge:#ffffff9c;background:linear-gradient(145deg,#201c1cd5,#101012e7);box-shadow:0 2px 4px #0003}
   nav a{font-weight:580}
   nav a:after{content:'';transform:rotate(-45deg);width:8px;height:8px;margin-left:auto;position:static;background:transparent;border:solid #ffffff73;border-width:0 1.6px 1.6px 0;border-radius:0}
   nav a[aria-current]:before{color:#ff7366}
@@ -339,7 +340,7 @@ details[open]>:not(summary),.descriptions article{animation:appear .38s var(--ea
   .hero{background:radial-gradient(ellipse 84% 31% at 103% 75%,#481b18a6,transparent),#0b0b0c}
   .portraits .one{--fy:19%;top:clamp(8px,98px - 19vw,45px)}
   .portraits .one i:after{background:linear-gradient(90deg,#0b0b0c 15.4%,transparent 29%);mask-image:linear-gradient(black 36%,transparent 61%)}
-  .hero .controls{--tint:#150e103d}
+  .hero .controls{--tint:#150e1028}
   #media .intro{margin-bottom:1.1em}
   .formats{bottom:2.8%}
   .stage{aspect-ratio:1/1.16}
@@ -364,7 +365,7 @@ details[open]>:not(summary),.descriptions article{animation:appear .38s var(--ea
 @media(pointer:coarse){
   .glass{-webkit-tap-highlight-color:transparent;box-shadow:none}
   .glass:before{border-color:var(--edge) #ffffff26 #ffffff45 #ffffff4a}
-  .glass:not(nav){background:linear-gradient(152deg,#ffffff1d,transparent 32% 75%,#ffffff0c),var(--tint)}
+  .glass:not(nav){background:linear-gradient(152deg,#ffffff10,transparent 32% 75%,#ffffff05),var(--tint)}
   .controls button:active,.get:active,#menu:active{background:#ffffff38}
   .portraits{touch-action:pan-y pinch-zoom}
 }

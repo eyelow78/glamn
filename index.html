@@ -32,25 +32,14 @@ button:active,.btn:active,.get:active{transform:scale(.95);transition-duration:7
   position:relative;border-radius:100px;color:white;
   background:radial-gradient(ellipse 45% 145% at var(--hot) 0%,rgba(255,255,255,var(--light)),transparent),
     linear-gradient(145deg,#ffffff0c,transparent 32% 70%,#ffffff06),var(--tint);
-  -webkit-backdrop-filter:blur(4px) saturate(120%);
-  backdrop-filter:blur(4px) saturate(120%) var(--lens,brightness(1));
+  -webkit-backdrop-filter:blur(2px) saturate(120%);
+  backdrop-filter:blur(2px) saturate(120%) var(--lens,brightness(1));
   box-shadow:0 2px 3px #0002;
 }
 .glass:before{
   content:'';pointer-events:none;position:absolute;inset:0;border-radius:inherit;
   border:1px solid;border-color:var(--edge) #ffffff36 #ffffff4a #ffffff5c;
 }
-/* WebKit can apply the displacement map to a clipped copy of the cover. */
-.lens-film{
-  position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;
-  overflow:hidden;opacity:.78;contain:strict;
-}
-.lens-window{position:absolute;inset:0;overflow:hidden;filter:blur(4px) var(--refraction)}
-.lens-window .portraits{position:absolute;inset:0 auto auto 0;pointer-events:none;z-index:auto}
-.lens-window .shot{pointer-events:none}
-.lens-film:after{content:"";position:absolute;inset:0;background:var(--tint)}
-header:has(nav.open) .lens-film{display:none}
-@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.lens-film{display:none}}
 /* These controls sit over solid colors and need no live backdrop. */
 .btn.glass,.formats.glass{-webkit-backdrop-filter:none;backdrop-filter:none}
 header.glass{position:fixed;top:var(--top);left:5%;width:90%;height:var(--bar);padding:0 .65em 0 1.9em;z-index:10;font-size:clamp(.875rem,1.06vw,1.2rem);--tint:rgba(12,11,14,.29)}
@@ -555,13 +544,11 @@ compact.addEventListener('change',()=>toggle(false))
 nav.setAttribute('data-lenis-prevent','')
 
 const slides=all('.portraits .shot'), dots=all('.dots i')
-const reflectedSlides=[]
 let current=0
 function change(step){
   current=(current+step+slides.length)%slides.length
   slides.forEach((el,i)=>{
     el.classList.toggle('shown',i===current)
-    for(const copy of reflectedSlides)copy[i].classList.toggle('shown',i===current)
     el.setAttribute('aria-hidden',i!==current)
     dots[i].classList.toggle('active',i===current)
   })
@@ -703,27 +690,20 @@ portraits.onpointermove=e=>{
   if(!gesture.dragging&&Math.abs(dx)<Math.abs(e.clientY-gesture.y))return
   gesture.dragging=true
   portraits.classList.add('tracking')
-  for(const copy of reflectedSlides)copy[0].parentNode.classList.add('tracking')
   const progress=Math.min(1,Math.abs(dx)/gesture.width*1.7)
   const other=(current+(dx<0?1:-1)+slides.length)%slides.length
   slides.forEach((slide,i)=>{
     slide.style.opacity=i===current?1-progress:i===other?progress:0
     slide.style.scale=i===current?1+progress*.04:1.04-progress*.04
-    for(const copy of reflectedSlides){
-      copy[i].style.opacity=slide.style.opacity
-      copy[i].style.scale=slide.style.scale
-    }
   })
 }
 function release(e){
   if(gesture?.id!==e.pointerId)return
   const dx=e.clientX-gesture.x
   const threshold=e.timeStamp-gesture.time<240?26:gesture.width*.18
+  portraits.classList.remove('tracking')
   if(e.type==='pointerup'&&Math.abs(dx)>threshold&&Math.abs(dx)>Math.abs(e.clientY-gesture.y))change(dx<0?1:-1)
-  for(const group of [slides,...reflectedSlides]){
-    group[0].parentNode.classList.remove('tracking')
-    group.forEach(slide=>{slide.style.opacity='';slide.style.scale=''})
-  }
+  slides.forEach(slide=>{slide.style.opacity='';slide.style.scale=''})
   gesture=null
 }
 portraits.onpointerup=portraits.onpointercancel=release
@@ -737,53 +717,11 @@ function svgNode(tag, attrs, parent){
   parent.append(node)
   return node
 }
-// Safari uses an ordinary CSS filter on the photo beneath each lens.
-function coverLens(el,id){
-  const film=document.createElement('div')
-  film.className='lens-film'
-  film.setAttribute('aria-hidden','true')
-  const pane=document.createElement('div')
-  pane.className='lens-window'
-  pane.style.setProperty('--refraction','url(#'+id+')')
-  const scene=portraits.cloneNode(true)
-  reflectedSlides.push([...scene.children])
-  pane.append(scene)
-  film.append(pane)
-  el.insertBefore(film,el.lastElementChild)
-  let x=0,y=0,h=0,height=0
-  function align(){
-    const top=y-(el===header?scrollY:0)
-    const inside=top<h&&top+height>0
-    if(inside===film.hidden)film.hidden=!inside
-    if(inside)scene.style.transform='translate3d('+x+'px,'+top+'px,0)'
-  }
-
-  function resize(){
-    const photo=portraits.getBoundingClientRect(), box=el.getBoundingClientRect()
-    x=photo.left-box.left
-    y=photo.top-box.top+(el===header?scrollY:0)
-    h=box.height
-    height=photo.height
-    scene.style.width=photo.width+'px'
-    scene.style.height=photo.height+'px'
-    align()
-  }
-  const observer=new ResizeObserver(resize)
-  observer.observe(el)
-  observer.observe(portraits)
-  addEventListener('resize',resize)
-  if(el===header)addEventListener('scroll',align,{passive:true})
-  resize()
-}
 function setupLens(el,index){
   const id='lens'+index
   const filter=svgNode('filter',{id,x:'0%',y:'0%',width:'100%',height:'100%','color-interpolation-filters':'sRGB'},$('.symbols defs'))
   const map=svgNode('feImage',{width:'100%',height:'100%',preserveAspectRatio:'none',result:'normal'},filter)
   const bend=svgNode('feDisplacementMap',{in:'SourceGraphic',in2:'normal',xChannelSelector:'R',yChannelSelector:'G'},filter)
-  // WebKit parses URL backdrop filters without applying the displacement.
-  const chromium=window.chrome || navigator.userAgentData?.brands.some(b=>b.brand==='Chromium')
-  const live=chromium && CSS.supports('backdrop-filter','url(#lens)')
-  if(!live)coverLens(el,id)
   let previous=''
   new ResizeObserver(()=>{
     const w=el.offsetWidth,h=el.offsetHeight
@@ -792,13 +730,13 @@ function setupLens(el,index){
     const canvas=document.createElement('canvas')
     canvas.width=w;canvas.height=h
     const ctx=canvas.getContext('2d'), pixels=ctx.createImageData(w,h)
-    const r=h/2, edge=Math.min(20,r*.64)
+    const r=h/2, edge=Math.min(15,r*.46)
     for(let y=0,k=0;y<h;y++){
       for(let x=0;x<w;x++){
         const dx=x+.5-Math.min(w-r,Math.max(r,x+.5)),dy=y+.5-r
         const d=Math.hypot(dx,dy)
         const t=Math.min(1,Math.max(0,(r-d)/edge))
-        const amount=122*Math.pow(1-t,1.6)/Math.max(.01,d)
+        const amount=120*Math.pow(1-t,2)/Math.max(.01,d)
         pixels.data[k++]=128-amount*dx
         pixels.data[k++]=128-amount*dy
         pixels.data[k++]=128
@@ -807,12 +745,13 @@ function setupLens(el,index){
     }
     ctx.putImageData(pixels,0,0)
     map.setAttribute('href',canvas.toDataURL())
-    bend.setAttribute('scale',edge*2.65)
-    if(live)el.style.setProperty('--lens','url(#'+id+')')
+    bend.setAttribute('scale',edge*1.35)
+    el.style.setProperty('--lens','url(#'+id+')')
   }).observe(el)
 }
 all('header.glass,.controls.glass').forEach((el,i)=>{
-  if(!lowGlass.matches && CSS.supports('filter','url(#lens)'))setupLens(el,i)
+  // Engines without SVG backdrop support keep the frosted CSS material.
+  if(!coarse.matches && !lowGlass.matches && window.chrome && CSS.supports('backdrop-filter','url(#lens)') && el.tagName!=='OUTPUT')setupLens(el,i)
   let pending=0
   function shine(e){
     if(reduced.matches||coarse.matches||lowGlass.matches)return
@@ -833,7 +772,6 @@ all('header.glass,.controls.glass').forEach((el,i)=>{
   el.addEventListener('pointerdown',shine)
   for(const evt of ['pointerleave','pointerup','pointercancel'])el.addEventListener(evt,reset)
 })
-
 
 </script>
 </body>
